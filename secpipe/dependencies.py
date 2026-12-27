@@ -116,7 +116,9 @@ def _fetch_vuln(vid, timeout):
 
 def query_osv(pkgs, timeout=20):
     """Return (vuln_map, error). vuln_map: index -> list of vuln dicts."""
-    cache, vuln_map, ids_per_pkg = _load_cache(), {}, {}
+    vuln_map, ids_per_pkg = {}, {}
+    # buang entri cache yang rusak (tanpa "id") agar diunduh ulang
+    cache = {k: v for k, v in _load_cache().items() if isinstance(v, dict) and v.get("id")}
     queries = [{"package": {"name": p["name"], "ecosystem": p["ecosystem"]}, "version": p["version"]} for p in pkgs]
     try:
         for start in range(0, len(queries), 100):
@@ -127,6 +129,8 @@ def query_osv(pkgs, timeout=20):
         missing = {vid for ids in ids_per_pkg.values() for vid in ids if vid not in cache}
         with ThreadPoolExecutor(max_workers=8) as ex:
             for vid, data in ex.map(lambda v: _fetch_vuln(v, timeout), missing):
+                if not (isinstance(data, dict) and data.get("id")):
+                    raise requests.RequestException(f"respons tidak valid untuk {vid}: {str(data)[:120]}")
                 cache[vid] = data
         _save_cache(cache)
         for i, ids in ids_per_pkg.items():
