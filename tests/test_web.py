@@ -41,7 +41,7 @@ def test_login_flow_and_logout():
     c, r = login("Alman", group="Kelompok 07")
     assert r.status_code == 303 and r.headers["location"] == "/"
     page = c.get("/").text
-    assert "Zahra Ramadani" in page and "Kelompok 07" in page
+    assert "Alman" in page and "Kelompok 07" in page
     c.post("/logout", data={"csrf_token": token(page)})
     assert c.get("/", follow_redirects=False).status_code == 303
 
