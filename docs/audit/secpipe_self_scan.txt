@@ -1,0 +1,15 @@
+
+=== SecPipe Report ===
+Grade: A  Skor: 100/100  File dipindai: 30  Waktu: 0.05s
+Temuan: Critical=0  High=0  Medium=0  Low=0  (Total 0)
+
+--- SECRET LEAK (0) ---
+
+--- INSECURE CODE (0) ---
+
+--- VULNERABLE DEPENDENCY (0) ---
+
+[!] Gagal menghubungi OSV.dev: HTTPSConnectionPool(host='api.osv.dev', port=443): Max retries exceeded with url: /v1/querybatch (Caused by NameResolutionError("HTTPSConnection(host='api.osv.dev', port=443): Failed to resolve 'api.osv.dev' ([Errno -2] Name or service not known)"))
+
+SBOM: 13 pustaka terdata
+Hasil disimpan di /home/claude/secpipe/docs/audit/secpipe_self_scan.json

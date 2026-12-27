@@ -1,0 +1,138 @@
+{
+  "summary": {
+    "score": 100,
+    "grade": "A",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "total": 0
+  },
+  "files_scanned": 30,
+  "duration_sec": 0.05,
+  "secrets": [],
+  "code": [],
+  "dependencies": [],
+  "sbom": [
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/requests@2.34.2"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.166.0",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/fastapi@0.166.0"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.56.0",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/uvicorn@0.56.0"
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/jinja2@3.1.6"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/python-multipart@0.0.34"
+    },
+    {
+      "name": "xhtml2pdf",
+      "version": "0.2.29",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/xhtml2pdf@0.2.29"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/packaging@26.3"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/itsdangerous@2.2.0"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "ecosystem": "PyPI",
+      "source": "requirements-dev.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/pytest@9.2.0"
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "ecosystem": "PyPI",
+      "source": "requirements-dev.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/httpx@0.29.0"
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "ecosystem": "PyPI",
+      "source": "requirements-dev.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/psutil@7.2.2"
+    },
+    {
+      "name": "bandit",
+      "version": "1.9.4",
+      "ecosystem": "PyPI",
+      "source": "requirements-dev.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/bandit@1.9.4"
+    },
+    {
+      "name": "pip-audit",
+      "version": "2.10.0",
+      "ecosystem": "PyPI",
+      "source": "requirements-dev.txt",
+      "vuln_count": 0,
+      "recommended": null,
+      "purl": "pkg:pypi/pip-audit@2.10.0"
+    }
+  ],
+  "dependency_error": "Gagal menghubungi OSV.dev: HTTPSConnectionPool(host='api.osv.dev', port=443): Max retries exceeded with url: /v1/querybatch (Caused by NameResolutionError(\"HTTPSConnection(host='api.osv.dev', port=443): Failed to resolve 'api.osv.dev' ([Errno -2] Name or service not known)\"))"
+}

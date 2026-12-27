@@ -1,0 +1,19 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecPipe</title><link href="/static/bootstrap.min.css" rel="stylesheet"><link href="/static/app.css" rel="stylesheet">
+<script src="/static/app.js" defer></script></head>
+<body class="bg-light"><div class="container py-4 narrow">
+{% include "_userbar.html" %}
+<h1 class="fw-bold">&#128737;&#65039; SecPipe</h1><p class="text-muted">Mini DevSecOps Scanner &amp; Secret Leak Detector</p>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form id="scanform" method="post" action="/scan" enctype="multipart/form-data" class="card card-body shadow-sm">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label class="form-label fw-semibold">Unggah proyek (.zip)</label>
+<input class="form-control mb-3" type="file" name="file" accept=".zip">
+<div class="text-center text-muted mb-3">&mdash; atau &mdash;</div>
+<label class="form-label fw-semibold">URL repositori GitHub publik</label>
+<input class="form-control mb-3" type="url" name="url" placeholder="https://github.com/pemilik/repo">
+<div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="offline" value="true" id="off">
+<label class="form-check-label" for="off">Mode offline (lewati audit OSV.dev)</label></div>
+<button id="go" class="btn btn-primary btn-lg">Pindai Sekarang</button></form>
+<p class="small text-muted mt-3">Kode proyek hanya dibaca sebagai teks dan tidak pernah dijalankan. Folder sementara dihapus setelah pemindaian.</p>
+</div></body></html>

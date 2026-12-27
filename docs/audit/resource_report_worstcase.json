@@ -1,0 +1,50 @@
+{
+  "machine": {
+    "os": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "cpu_cores": 1,
+    "ram_total_gb": 3.9,
+    "python": "3.12.3",
+    "online_mode": false
+  },
+  "targets": {
+    "/tmp/worst": {
+      "zip_kb": 17845,
+      "files_in_zip": 4968,
+      "scan_seconds": 63.67
+    }
+  },
+  "phases": {
+    "1_idle": {
+      "seconds": 4.9,
+      "ram_peak_mb": 55.8,
+      "ram_avg_mb": 55.8,
+      "cpu_peak_pct_of_one_core": 9.5,
+      "cpu_avg_pct_of_one_core": 0.2,
+      "cpu_peak_pct_of_total": 9.5
+    },
+    "2_scan_1_worst": {
+      "seconds": 63.6,
+      "ram_peak_mb": 61.9,
+      "ram_avg_mb": 61.9,
+      "cpu_peak_pct_of_one_core": 109.0,
+      "cpu_avg_pct_of_one_core": 98.4,
+      "cpu_peak_pct_of_total": 109.0
+    },
+    "3_report_1": {
+      "seconds": 1.5,
+      "ram_peak_mb": 109.2,
+      "ram_avg_mb": 102.0,
+      "cpu_peak_pct_of_one_core": 108.9,
+      "cpu_avg_pct_of_one_core": 98.0,
+      "cpu_peak_pct_of_total": 108.9
+    },
+    "4_idle_after": {
+      "seconds": 2.9,
+      "ram_peak_mb": 109.2,
+      "ram_avg_mb": 109.2,
+      "cpu_peak_pct_of_one_core": 98.5,
+      "cpu_avg_pct_of_one_core": 3.3,
+      "cpu_peak_pct_of_total": 98.5
+    }
+  }
+}

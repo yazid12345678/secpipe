@@ -1,0 +1,71 @@
+{
+  "machine": {
+    "os": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "cpu_cores": 1,
+    "ram_total_gb": 3.9,
+    "python": "3.12.3",
+    "online_mode": false
+  },
+  "targets": {
+    "samples/dummy_project": {
+      "zip_kb": 2,
+      "files_in_zip": 6,
+      "scan_seconds": 0.02
+    },
+    "/tmp/bigtarget": {
+      "zip_kb": 990,
+      "files_in_zip": 276,
+      "scan_seconds": 3.51
+    }
+  },
+  "phases": {
+    "1_idle": {
+      "seconds": 2.9,
+      "ram_peak_mb": 55.9,
+      "ram_avg_mb": 55.9,
+      "cpu_peak_pct_of_one_core": 9.9,
+      "cpu_avg_pct_of_one_core": 0.3,
+      "cpu_peak_pct_of_total": 9.9
+    },
+    "2_scan_1_dummy_project": {
+      "seconds": 0.0,
+      "ram_peak_mb": 57.1,
+      "ram_avg_mb": 57.1,
+      "cpu_peak_pct_of_one_core": 19.8,
+      "cpu_avg_pct_of_one_core": 19.8,
+      "cpu_peak_pct_of_total": 19.8
+    },
+    "3_report_1": {
+      "seconds": 0.3,
+      "ram_peak_mb": 92.9,
+      "ram_avg_mb": 87.3,
+      "cpu_peak_pct_of_one_core": 99.1,
+      "cpu_avg_pct_of_one_core": 85.7,
+      "cpu_peak_pct_of_total": 99.1
+    },
+    "2_scan_2_bigtarget": {
+      "seconds": 3.5,
+      "ram_peak_mb": 96.2,
+      "ram_avg_mb": 96.1,
+      "cpu_peak_pct_of_one_core": 105.4,
+      "cpu_avg_pct_of_one_core": 97.1,
+      "cpu_peak_pct_of_total": 105.4
+    },
+    "3_report_2": {
+      "seconds": 0.0,
+      "ram_peak_mb": 94.3,
+      "ram_avg_mb": 94.3,
+      "cpu_peak_pct_of_one_core": 108.9,
+      "cpu_avg_pct_of_one_core": 108.9,
+      "cpu_peak_pct_of_total": 108.9
+    },
+    "4_idle_after": {
+      "seconds": 2.8,
+      "ram_peak_mb": 94.3,
+      "ram_avg_mb": 94.3,
+      "cpu_peak_pct_of_one_core": 9.9,
+      "cpu_avg_pct_of_one_core": 0.3,
+      "cpu_peak_pct_of_total": 9.9
+    }
+  }
+}

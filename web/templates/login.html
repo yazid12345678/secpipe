@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk - SecPipe</title><link href="/static/bootstrap.min.css" rel="stylesheet"><link href="/static/app.css" rel="stylesheet"></head>
+<body class="bg-light"><div class="container py-5 narrow">
+<h1 class="fw-bold">&#128737;&#65039; SecPipe</h1><p class="text-muted">Mini DevSecOps Scanner &amp; Secret Leak Detector</p>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" action="/login" class="card card-body shadow-sm">
+<h5 class="mb-3">Masuk</h5>
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label class="form-label fw-semibold" for="name">Nama</label>
+<input class="form-control mb-3" id="name" name="name" required minlength="2" maxlength="40" autofocus autocomplete="off" placeholder="Alman Yazid Zakli">
+<label class="form-label fw-semibold" for="group">Kelompok / NIM <span class="text-muted fw-normal">(opsional)</span></label>
+<input class="form-control mb-3" id="group" name="group" maxlength="30" autocomplete="off" placeholder="Kelompok 07">
+{% if need_code %}<label class="form-label fw-semibold" for="code">Kode akses</label>
+<input class="form-control mb-3" id="code" name="code" type="password" autocomplete="off">{% endif %}
+<button class="btn btn-primary btn-lg">Masuk</button></form>
+<p class="small text-muted mt-3">Tanpa password: login hanya mencatat identitas sesi agar hasil pindaian tiap pengguna terpisah.
+Sesi berlaku 8 jam dan hasil hanya dapat dibuka oleh pembuatnya.</p>
+</div></body></html>

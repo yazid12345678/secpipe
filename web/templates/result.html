@@ -1,0 +1,45 @@
+{% set bs = {'critical':'danger','high':'warning text-dark','medium':'info text-dark','low':'secondary'} %}
+{% set gc = {'A':'success','B':'success','C':'warning','D':'warning','F':'danger'} %}
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hasil SecPipe - {{ name }}</title><link href="/static/bootstrap.min.css" rel="stylesheet"><link href="/static/app.css" rel="stylesheet"></head>
+<body class="bg-light"><div class="container py-4">
+{% include "_userbar.html" %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+<h2 class="mb-0">🛡️ {{ name }}</h2>
+<div><a class="btn btn-outline-secondary btn-sm" href="/">Pindai lagi</a>
+<a class="btn btn-primary btn-sm" href="/report/{{ rid }}.html">Unduh HTML</a>
+<a class="btn btn-danger btn-sm" href="/report/{{ rid }}.pdf">Unduh PDF</a>
+<a class="btn btn-dark btn-sm" href="/sbom/{{ rid }}.json">SBOM (JSON)</a></div></div>
+
+<div class="row g-3 mb-4">
+<div class="col-md-3"><div class="card text-center h-100"><div class="card-body">
+<div class="text-muted">Grade</div><div class="display-1 fw-bold text-{{ gc[r.summary.grade] }}">{{ r.summary.grade }}</div>
+<div>Skor {{ r.summary.score }}/100</div></div></div></div>
+<div class="col-md-9"><div class="card h-100"><div class="card-body">
+<div class="row text-center">
+{% for k in ['critical','high','medium','low'] %}<div class="col-3"><div class="fs-2 fw-bold">{{ r.summary.counts[k] }}</div><span class="badge bg-{{ bs[k] }}">{{ k|capitalize }}</span></div>{% endfor %}
+</div><hr>
+<div class="small text-muted">Total temuan: {{ r.summary.total }} · File dipindai: {{ r.files_scanned }} · Waktu: {{ r.duration_sec }} dtk</div>
+</div></div></div></div>
+
+{% if r.dependency_error %}<div class="alert alert-warning">⚠️ {{ r.dependency_error }}</div>{% endif %}
+
+<h4>🔑 Secret Leak ({{ r.secrets|length }})</h4>
+<div class="table-responsive mb-4"><table class="table table-sm table-striped bg-white"><thead><tr><th>Severity</th><th>File</th><th>Baris</th><th>Jenis</th><th>Nilai (disamarkan)</th><th>Rekomendasi</th></tr></thead><tbody>
+{% for f in r.secrets %}<tr><td><span class="badge bg-{{ bs[f.severity] }}">{{ f.severity }}</span></td><td>{{ f.file }}</td><td>{{ f.line }}</td><td>{{ f.extra.label }}</td><td><code>{{ f.snippet }}</code></td><td class="small">{{ f.recommendation }}</td></tr>
+{% else %}<tr><td colspan="6" class="text-success">Tidak ada secret terdeteksi.</td></tr>{% endfor %}</tbody></table></div>
+
+<h4>⚠️ Insecure Code Pattern ({{ r.code|length }})</h4>
+<div class="table-responsive mb-4"><table class="table table-sm table-striped bg-white"><thead><tr><th>Severity</th><th>File</th><th>Baris</th><th>Masalah</th><th>Kode</th><th>Rekomendasi</th></tr></thead><tbody>
+{% for f in r.code %}<tr><td><span class="badge bg-{{ bs[f.severity] }}">{{ f.severity }}</span></td><td>{{ f.file }}</td><td>{{ f.line }}</td><td>{{ f.extra.label }}</td><td><code>{{ f.snippet }}</code></td><td class="small">{{ f.recommendation }}</td></tr>
+{% else %}<tr><td colspan="6" class="text-success">Tidak ada pola kode berbahaya.</td></tr>{% endfor %}</tbody></table></div>
+
+<h4>📦 Pustaka Rentan / CVE ({{ r.dependencies|length }})</h4>
+<div class="table-responsive mb-4"><table class="table table-sm table-striped bg-white"><thead><tr><th>Severity</th><th>CVE</th><th>Pustaka</th><th>File</th><th>Ringkasan</th><th>Perbaikan</th></tr></thead><tbody>
+{% for f in r.dependencies %}<tr><td><span class="badge bg-{{ bs[f.severity] }}">{{ f.severity }}</span></td><td>{{ f.rule_id }}</td><td>{{ f.snippet }}</td><td>{{ f.file }}</td><td class="small">{{ f.extra.summary }}</td><td class="small">{{ f.recommendation }}</td></tr>
+{% else %}<tr><td colspan="6" class="text-muted">Tidak ada CVE ditemukan (atau audit dilewati).</td></tr>{% endfor %}</tbody></table></div>
+
+<h4>🧾 SBOM Sederhana ({{ r.sbom|length }} pustaka)</h4>
+<div class="table-responsive mb-5"><table class="table table-sm bg-white"><thead><tr><th>Nama</th><th>Versi</th><th>Ekosistem</th><th>Sumber</th><th>CVE</th><th>Upgrade ke</th><th>PURL</th></tr></thead><tbody>
+{% for c in r.sbom %}<tr><td>{{ c.name }}</td><td>{{ c.version }}</td><td>{{ c.ecosystem }}</td><td>{{ c.source }}</td><td>{% if c.vuln_count %}<span class="badge bg-danger">{{ c.vuln_count }}</span>{% else %}0{% endif %}</td><td>{% if c.recommended %}<span class="badge bg-success">&ge; {{ c.recommended }}</span>{% else %}-{% endif %}</td><td class="small">{{ c.purl }}</td></tr>{% endfor %}</tbody></table></div>
+</div></body></html>

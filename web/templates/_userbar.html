@@ -1,0 +1,4 @@
+<div class="d-flex justify-content-end align-items-center gap-2 mb-3 small text-muted">
+<span>&#128100; {{ user }}{% if group %} &middot; {{ group }}{% endif %}</span>
+<form method="post" action="/logout" class="m-0"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<button class="btn btn-outline-secondary btn-sm">Keluar</button></form></div>

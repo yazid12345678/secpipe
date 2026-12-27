@@ -1,0 +1,38 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan SecPipe - {{ name }}</title>
+<style>
+body{font-family:Helvetica,Arial,sans-serif;font-size:11px;color:#222;margin:20px}
+h1{font-size:22px;margin:0}h2{font-size:15px;margin-top:22px;border-bottom:2px solid #333;padding-bottom:3px}
+table{width:100%;border-collapse:collapse;margin-top:6px}th,td{border:1px solid #ccc;padding:4px;text-align:left;vertical-align:top}
+th{background:#eee}.grade{font-size:48px;font-weight:bold}.critical{color:#c0003c;font-weight:bold}.high{color:#d9480f;font-weight:bold}
+.medium{color:#a67c00;font-weight:bold}.low{color:#1c7ed6;font-weight:bold}.muted{color:#666}code{font-family:Courier,monospace}
+</style></head><body>
+<h1>Laporan Audit Keamanan SecPipe</h1>
+<p class="muted">Proyek: <b>{{ name }}</b> &middot; Dibuat: {{ now }} &middot; File dipindai: {{ r.files_scanned }}</p>
+<table><tr><td style="width:18%;text-align:center"><div class="grade">{{ r.summary.grade }}</div>Skor {{ r.summary.score }}/100</td>
+<td><b>Total temuan: {{ r.summary.total }}</b><br>
+<span class="critical">Critical: {{ r.summary.counts.critical }}</span> &nbsp;
+<span class="high">High: {{ r.summary.counts.high }}</span> &nbsp;
+<span class="medium">Medium: {{ r.summary.counts.medium }}</span> &nbsp;
+<span class="low">Low: {{ r.summary.counts.low }}</span>
+<br><span class="muted">Skor = 100 - (15xCritical + 8xHigh + 3xMedium + 1xLow), minimum 0. Grade: A di atas atau sama dengan 90, B 75, C 60, D 40, F di bawah 40.</span></td></tr></table>
+
+<h2>1. Secret Leak ({{ r.secrets|length }})</h2>
+<table><tr><th style="width:9%">Severity</th><th style="width:14%">File</th><th style="width:6%">Baris</th><th style="width:16%">Jenis</th><th style="width:15%">Nilai</th><th style="width:40%">Rekomendasi</th></tr>
+{% for f in r.secrets %}<tr><td class="{{ f.severity }}">{{ f.severity|upper }}</td><td>{{ f.file|brk(pdf) }}</td><td>{{ f.line }}</td><td>{{ f.extra.label|brk(pdf) }}</td><td><code>{{ f.snippet|brk(pdf) }}</code></td><td>{{ f.recommendation|brk(pdf) }}</td></tr>
+{% else %}<tr><td colspan="6">Tidak ada.</td></tr>{% endfor %}</table>
+
+<h2>2. Insecure Code Pattern ({{ r.code|length }})</h2>
+<table><tr><th style="width:9%">Severity</th><th style="width:12%">File</th><th style="width:6%">Baris</th><th style="width:18%">Masalah</th><th style="width:22%">Kode</th><th style="width:33%">Rekomendasi</th></tr>
+{% for f in r.code %}<tr><td class="{{ f.severity }}">{{ f.severity|upper }}</td><td>{{ f.file|brk(pdf) }}</td><td>{{ f.line }}</td><td>{{ f.extra.label|brk(pdf) }}</td><td><code>{{ f.snippet|brk(pdf) }}</code></td><td>{{ f.recommendation|brk(pdf) }}</td></tr>
+{% else %}<tr><td colspan="6">Tidak ada.</td></tr>{% endfor %}</table>
+
+<h2>3. Pustaka dengan CVE ({{ r.dependencies|length }})</h2>
+<table><tr><th>Severity</th><th>CVE</th><th>Pustaka</th><th>Ringkasan</th><th>Perbaikan</th></tr>
+{% for f in r.dependencies %}<tr><td class="{{ f.severity }}">{{ f.severity|upper }}</td><td>{{ f.rule_id }}</td><td>{{ f.snippet|brk(pdf) }}</td><td>{{ f.extra.summary|brk(pdf) }}</td><td>{{ f.recommendation|brk(pdf) }}</td></tr>
+{% else %}<tr><td colspan="5">Tidak ada.</td></tr>{% endfor %}</table>
+
+<h2>4. SBOM ({{ r.sbom|length }} pustaka)</h2>
+<table><tr><th>Nama</th><th>Versi</th><th>Ekosistem</th><th>Sumber</th><th>CVE</th><th>Upgrade ke</th></tr>
+{% for c in r.sbom %}<tr><td>{{ c.name|brk(pdf) }}</td><td>{{ c.version }}</td><td>{{ c.ecosystem }}</td><td>{{ c.source|brk(pdf) }}</td><td>{{ c.vuln_count }}</td><td>{{ ('>= ' ~ c.recommended) if c.recommended else '-' }}</td></tr>{% endfor %}</table>
+<p class="muted">Sumber data kerentanan: OSV.dev. Nilai rahasia disamarkan di laporan ini.</p>
+</body></html>
